@@ -1,0 +1,21 @@
+# Core Deep Learning
+torch>=2.0.0
+torchvision>=0.15.0
+torchaudio
+
+datasets
+transformers
+accelerate
+evaluate
+
+pandas
+numpy
+scikit-learn
+pillow
+
+matplotlib
+seaborn
+wordcloud
+tqdm
+
+gradio
