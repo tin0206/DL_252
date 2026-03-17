@@ -1,21 +1,27 @@
-# Core Deep Learning
-torch>=2.0.0
-torchvision>=0.15.0
-torchaudio
-
-datasets
-transformers
+# Hỗ trợ train nhanh & đánh giá
 accelerate
 evaluate
 
+# NLP & Computer Vision
+transformers
+datasets
+open-clip-torch
+sentencepiece
+
+# Data Processing
 pandas
 numpy
 scikit-learn
+scikit-multilearn
 pillow
+iterative-stratification
 
+# Visualization & Progress
 matplotlib
 seaborn
 wordcloud
 tqdm
+tensorboard
 
+# Deployment (Nếu bạn định làm demo web)
 gradio

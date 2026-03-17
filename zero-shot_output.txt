@@ -1,0 +1,39 @@
+--- KẾT QUẢ ZERO-SHOT (CLIP) ---
+Micro F1: 0.2233
+Macro F1: 0.2103
+Accuracy: 0.0129
+
+Chi tiết từng lớp:
+               precision    recall  f1-score   support
+
+      Action       0.49      0.46      0.47       218
+   Adventure       0.47      0.22      0.30       185
+   Animation       0.15      0.95      0.25        61
+   Biography       0.16      0.26      0.20        89
+      Comedy       0.83      0.35      0.49       540
+       Crime       0.50      0.12      0.19       224
+ Documentary       0.20      0.65      0.31       105
+       Drama       0.71      0.01      0.03       833
+      Family       0.00      0.00      0.00        99
+     Fantasy       0.58      0.13      0.21       108
+   Film-Noir       0.23      0.71      0.34        24
+     History       0.25      0.03      0.05        72
+      Horror       0.77      0.22      0.34       151
+       Music       0.16      0.16      0.16        55
+     Musical       0.04      0.84      0.08        45
+     Mystery       0.29      0.13      0.18       121
+        News       0.00      0.00      0.00         4
+  Reality-TV       0.00      0.00      0.00         0
+     Romance       0.70      0.21      0.32       356
+      Sci-Fi       0.82      0.08      0.14       117
+       Short       0.07      0.19      0.11        31
+       Sport       0.21      0.56      0.31        39
+   Talk-Show       0.00      0.00      0.00         0
+    Thriller       0.57      0.07      0.12       286
+         War       0.30      0.34      0.32        79
+     Western       0.42      0.82      0.55        44
+
+   micro avg       0.23      0.22      0.22      3886
+   macro avg       0.34      0.29      0.21      3886
+weighted avg       0.56      0.22      0.23      3886
+ samples avg       0.25      0.23      0.22      3886

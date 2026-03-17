@@ -1,0 +1,33 @@
+Notes:
+- UNEXPECTED    :can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+Loading weights: 100%|██████████████████████████████████████████████████████████████████| 200/200 [00:00<00:00, 4864.48it/s]
+Epoch 1/5: 100%|█████████████████████████████████████████████████████████████| 389/389 [12:15<00:00,  1.89s/it, loss=0.2206]
+D:\Code\DL_252\venv\Lib\site-packages\sklearn\metrics\_classification.py:1833: UndefinedMetricWarning: F-score is ill-defined and being set to 0.0 in labels with no true nor predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+[Val] Loss: 0.1981 | Micro-F1: 0.4516 | Macro-F1: 0.1366 | Acc: 0.1376
+>>> Saved Best Model!
+Epoch 2/5: 100%|█████████████████████████████████████████████████████████████| 389/389 [12:59<00:00,  2.00s/it, loss=0.1968]
+D:\Code\DL_252\venv\Lib\site-packages\sklearn\metrics\_classification.py:1833: UndefinedMetricWarning: F-score is ill-defined and being set to 0.0 in labels with no true nor predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+[Val] Loss: 0.1642 | Micro-F1: 0.6044 | Macro-F1: 0.3504 | Acc: 0.1961
+>>> Saved Best Model!
+Epoch 3/5: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 389/389 [09:58<00:00,  1.54s/it, loss=0.1570]
+D:\Code\DL_252\venv\Lib\site-packages\sklearn\metrics\_classification.py:1833: UndefinedMetricWarning: F-score is ill-defined and being set to 0.0 in labels with no true nor predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+[Val] Loss: 0.1541 | Micro-F1: 0.6383 | Macro-F1: 0.4305 | Acc: 0.2199
+>>> Saved Best Model!
+Epoch 4/5: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 389/389 [09:58<00:00,  1.54s/it, loss=0.1084]
+D:\Code\DL_252\venv\Lib\site-packages\sklearn\metrics\_classification.py:1833: UndefinedMetricWarning: F-score is ill-defined and being set to 0.0 in labels with no true nor predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+[Val] Loss: 0.1520 | Micro-F1: 0.6471 | Macro-F1: 0.4556 | Acc: 0.2296
+>>> Saved Best Model!
+Epoch 5/5: 100%|██████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████████| 389/389 [09:58<00:00,  1.54s/it, loss=0.0750]
+D:\Code\DL_252\venv\Lib\site-packages\sklearn\metrics\_classification.py:1833: UndefinedMetricWarning: F-score is ill-defined and being set to 0.0 in labels with no true nor predicted samples. Use `zero_division` parameter to control this behavior.
+  _warn_prf(average, modifier, f"{metric.capitalize()} is", result.shape[0])
+
+[Val] Loss: 0.1548 | Micro-F1: 0.6605 | Macro-F1: 0.4868 | Acc: 0.2206
+>>> Saved Best Model!

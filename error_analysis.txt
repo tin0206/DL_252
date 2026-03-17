@@ -1,0 +1,10 @@
+--- ERROR ANALYSIS ---
+EX 1:
+  - Real Label: [('Drama', 'Musical', 'Romance')]
+  - Predict:  [('Comedy', 'Drama', 'Romance')]
+Ví dụ 2:
+  - Real Label: [('Comedy',)]
+  - Predict:  [('Comedy', 'Drama')]
+Ví dụ 3:
+  - Real Label: [('Action', 'Comedy', 'Romance')]
+  - Predict:  [('Drama',)]
