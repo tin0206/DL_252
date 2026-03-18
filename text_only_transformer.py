@@ -77,7 +77,7 @@ if __name__ == "__main__":
     criterion = nn.BCEWithLogitsLoss()
 
     print(">>> Bắt đầu huấn luyện Text-only...")
-    for epoch in range(5): # Thường 5 epochs là đủ cho Text
+    for epoch in range(10): # Thường 5 epochs là đủ cho Text
         model.train()
         total_loss = 0
         for batch in tqdm(train_loader, desc=f"Epoch {epoch+1}"):
@@ -105,4 +105,4 @@ if __name__ == "__main__":
         f1 = f1_score(np.vstack(all_labels), np.vstack(all_preds), average='micro', zero_division=0)
         print(f"Epoch {epoch+1} | Loss: {total_loss/len(train_loader):.4f} | Val Micro-F1: {f1:.4f}")
 
-    torch.save(model.state_dict(), "text_only_model.pth")
+    torch.save(model.state_dict(), "text_only_transformer_model.pth")

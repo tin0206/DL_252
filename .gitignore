@@ -3,3 +3,7 @@ venv
 mmimdb_metadata.csv
 best_multimodal_model.pth
 text_only_model.pth
+image_only_cnn_model.pth
+image_only_vit_model.pth
+text_only_transformer_model.pth
+text_only_rnn_model.pth
