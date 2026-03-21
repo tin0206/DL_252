@@ -9,7 +9,7 @@ from sklearn.preprocessing import MultiLabelBinarizer
 from sklearn.metrics import f1_score
 from tqdm import tqdm
 
-# 1. Dataset chỉ xử lý Văn bản (Plot)
+# 1. Text-only Dataset (Processing Movie Plots)
 class TextDataset(Dataset):
     def __init__(self, df, tokenizer, max_len=128):
         self.df = df.reset_index(drop=True)
@@ -21,6 +21,7 @@ class TextDataset(Dataset):
 
     def __getitem__(self, idx):
         row = self.df.iloc[idx]
+        # Tokenize the plot text with padding and truncation
         text_enc = self.tokenizer(
             str(row['plot']), 
             truncation=True, 
@@ -29,17 +30,21 @@ class TextDataset(Dataset):
             return_tensors='pt'
         )
         labels = torch.tensor(row['labels_binary'], dtype=torch.float)
+        
         return {
             'input_ids': text_enc['input_ids'].squeeze(0),
             'attention_mask': text_enc['attention_mask'].squeeze(0),
             'labels': labels
         }
 
-# 2. Model Text-only (DistilBERT)
+# 2. Text-only Classifier (DistilBERT Architecture)
 class TextClassifier(nn.Module):
     def __init__(self, num_classes):
         super(TextClassifier, self).__init__()
+        # Using DistilBERT for an efficient yet powerful text backbone
         self.distilbert = AutoModel.from_pretrained("distilbert-base-uncased")
+        
+        # Classification head on top of DistilBERT features
         self.classifier = nn.Sequential(
             nn.Linear(768, 512),
             nn.ReLU(),
@@ -49,35 +54,43 @@ class TextClassifier(nn.Module):
 
     def forward(self, input_ids, attention_mask):
         out = self.distilbert(input_ids=input_ids, attention_mask=attention_mask)
-        # Lấy hidden state của token [CLS] (index 0)
+        
+        # Extract the hidden state of the [CLS] token (index 0) for classification
         cls_feat = out.last_hidden_state[:, 0, :]
         return self.classifier(cls_feat)
 
-# --- THỰC THI ---
+# --- MAIN EXECUTION ---
 if __name__ == "__main__":
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     
-    # Đọc dữ liệu
-    print(">>> Đang chuẩn bị dữ liệu Text...")
+    # Data Preparation
+    print(">>> Preparing Text metadata...")
     df = pd.read_csv("mmimdb_metadata.csv")
-    df['genres'] = df['genres'].apply(lambda x: x.split("|"))
+    
+    # Process genre labels
+    df['genres'] = df['genres'].apply(lambda x: x.split("|") if isinstance(x, str) else [])
     mlb = MultiLabelBinarizer()
     df['labels_binary'] = list(mlb.fit_transform(df['genres']))
     num_classes = len(mlb.classes_)
 
+    # Split dataset into training and validation sets
     train_df, temp_df = train_test_split(df, test_size=0.2, random_state=42)
     val_df, _ = train_test_split(temp_df, test_size=0.5, random_state=42)
 
+    # Initialize Tokenizer and DataLoaders
     tokenizer = AutoTokenizer.from_pretrained("distilbert-base-uncased")
     train_loader = DataLoader(TextDataset(train_df, tokenizer), batch_size=32, shuffle=True)
     val_loader = DataLoader(TextDataset(val_df, tokenizer), batch_size=32, shuffle=False)
 
+    # Initialize Model, Optimizer, and Loss Function
     model = TextClassifier(num_classes).to(device)
     optimizer = torch.optim.AdamW(model.parameters(), lr=5e-5)
     criterion = nn.BCEWithLogitsLoss()
 
-    print(">>> Bắt đầu huấn luyện Text-only...")
-    for epoch in range(10): # Thường 5 epochs là đủ cho Text
+    print(f">>> Starting training for Text-only Transformer on {device}...")
+    # Note: 5-10 epochs are usually sufficient for fine-tuning Transformers on this task
+    for epoch in range(10): 
+        # --- TRAINING ---
         model.train()
         total_loss = 0
         for batch in tqdm(train_loader, desc=f"Epoch {epoch+1}"):
@@ -90,19 +103,24 @@ if __name__ == "__main__":
             loss = criterion(logits, labels)
             loss.backward()
             optimizer.step()
+            
             total_loss += loss.item()
 
-        # Eval
+        # --- EVALUATION ---
         model.eval()
         all_labels, all_preds = [], []
         with torch.no_grad():
             for batch in val_loader:
                 logits = model(batch['input_ids'].to(device), batch['attention_mask'].to(device))
+                # Using 0.4 threshold for multi-label classification
                 preds = (torch.sigmoid(logits) > 0.4).cpu().numpy()
                 all_labels.append(batch['labels'].numpy())
                 all_preds.append(preds)
         
+        # Calculate Micro-F1 Score
         f1 = f1_score(np.vstack(all_labels), np.vstack(all_preds), average='micro', zero_division=0)
         print(f"Epoch {epoch+1} | Loss: {total_loss/len(train_loader):.4f} | Val Micro-F1: {f1:.4f}")
 
+    # Save the unimodal transformer model weights
     torch.save(model.state_dict(), "text_only_transformer_model.pth")
+    print(">>> Model saved to text_only_transformer_model.pth")

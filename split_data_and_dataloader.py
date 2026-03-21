@@ -6,7 +6,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import MultiLabelBinarizer
 from transformers import AutoTokenizer, AutoImageProcessor
 
-# 1. Định nghĩa Custom Dataset
+# 1. Custom Dataset Definition
 class MMIMDbLocalDataset(Dataset):
     def __init__(self, df, tokenizer, image_processor, max_len=128):
         self.df = df.reset_index(drop=True)
@@ -20,7 +20,7 @@ class MMIMDbLocalDataset(Dataset):
     def __getitem__(self, idx):
         row = self.df.iloc[idx]
         
-        # Xử lý Văn bản
+        # --- Text Processing ---
         text_enc = self.tokenizer(
             str(row['plot']), 
             truncation=True, 
@@ -29,18 +29,18 @@ class MMIMDbLocalDataset(Dataset):
             return_tensors='pt'
         )
         
-        # Xử lý Hình ảnh (Mở từ file path cục bộ)
+        # --- Image Processing (Loading from local file path) ---
         try:
             image = Image.open(row['image_path']).convert('RGB')
-            # ViT cần size 224x224
+            # ViT requires 224x224 input size
             image = image.resize((224, 224))
             image_enc = self.image_processor(images=image, return_tensors="pt")
         except Exception as e:
-            # Fallback nếu ảnh lỗi
+            # Fallback if the image file is corrupted or missing
             image = Image.new('RGB', (224, 224))
             image_enc = self.image_processor(images=image, return_tensors="pt")
         
-        # Nhãn (Labels)
+        # --- Label Handling ---
         labels = torch.tensor(row['labels_binary'], dtype=torch.float)
         
         return {
@@ -50,43 +50,46 @@ class MMIMDbLocalDataset(Dataset):
             'labels': labels
         }
 
-# --- THỰC THI CHÍNH ---
+# --- MAIN EXECUTION ---
 if __name__ == "__main__":
-    # 2. Đọc metadata và chia dữ liệu
-    print(">>> Đang đọc metadata...")
+    # 2. Metadata Loading and Data Splitting
+    print(">>> Reading metadata...")
     df = pd.read_csv("mmimdb_metadata.csv")
-    df['genres'] = df['genres'].apply(lambda x: x.split("|"))
+    
+    # Split genre strings into lists
+    df['genres'] = df['genres'].apply(lambda x: x.split("|") if isinstance(x, str) else [])
 
-    # Binarize nhãn (chuyển thể loại phim thành vector 0, 1)
+    # Binarize labels (transforming movie genres into binary vectors of 0s and 1s)
     mlb = MultiLabelBinarizer()
     labels_binary = mlb.fit_transform(df['genres'])
     df['labels_binary'] = list(labels_binary)
     num_classes = len(mlb.classes_)
 
-    # Chia dữ liệu 80/10/10
+    # 80/10/10 Data Split (Train/Val/Test)
     train_df, temp_df = train_test_split(df, test_size=0.2, random_state=42)
     val_df, test_df = train_test_split(temp_df, test_size=0.5, random_state=42)
 
-    print(f"Train: {len(train_df)} - Val: {len(val_df)} - Test: {len(test_df)}")
-    print(f"Số lượng class: {num_classes}")
+    print(f"Train samples: {len(train_df)} - Val: {len(val_df)} - Test: {len(test_df)}")
+    print(f"Number of target classes: {num_classes}")
 
-    # 3. Khởi tạo Processor (Dùng AutoImageProcessor thay cho FeatureExtractor)
-    print(">>> Đang khởi tạo Tokenizer và ImageProcessor...")
+    # 3. Processor Initialization
+    # Using AutoImageProcessor instead of FeatureExtractor for compatibility with ViT
+    print(">>> Initializing Tokenizer and ImageProcessor...")
     tokenizer = AutoTokenizer.from_pretrained("distilbert-base-uncased")
     image_processor = AutoImageProcessor.from_pretrained("google/vit-base-patch16-224-in21k")
 
-    # 4. Tạo Dataloader
+    # 4. DataLoader Setup
     train_dataset = MMIMDbLocalDataset(train_df, tokenizer, image_processor)
     val_dataset = MMIMDbLocalDataset(val_df, tokenizer, image_processor)
 
     train_loader = DataLoader(train_dataset, batch_size=16, shuffle=True, num_workers=0)
     val_loader = DataLoader(val_dataset, batch_size=16, shuffle=False, num_workers=0)
 
-    print(f">>> DataLoader sẵn sàng! ({len(train_loader)} batches)")
+    print(f">>> DataLoaders ready! ({len(train_loader)} batches total)")
 
-    # Kiểm tra thử 1 batch đầu tiên
+    # Verification of the first batch
     first_batch = next(iter(train_loader))
-    print("\nKiểm tra Batch đầu tiên:")
+    print("\nFirst Batch Verification:")
     print(f"- Input IDs shape: {first_batch['input_ids'].shape}")
     print(f"- Pixel Values shape: {first_batch['pixel_values'].shape}")
     print(f"- Labels shape: {first_batch['labels'].shape}")

@@ -1,6 +1,7 @@
 data/images
 venv
 mmimdb_metadata.csv
+multimodal_error_analysis.csv
 best_multimodal_model.pth
 text_only_model.pth
 image_only_cnn_model.pth
