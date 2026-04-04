@@ -30,7 +30,7 @@ for i, item in enumerate(tqdm(ds, desc="Saving images and metadata")):
             img_obj = item['images'][0] if isinstance(item['images'], list) else item['images']
             
             # Resize slightly to save disk space while maintaining ViT-compatible quality
-            img_obj.convert('RGB').resize((448, 448)).save(img_path, quality=90)
+            img_obj.convert('RGB').save(img_path, quality=90)
         
         # Extract Plot and Genres from the 'messages' attribute
         # Extracting everything after "Plot: "

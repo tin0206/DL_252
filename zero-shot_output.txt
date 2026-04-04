@@ -1,39 +1,68 @@
---- KẾT QUẢ ZERO-SHOT (CLIP) ---
-Micro F1: 0.2233
-Macro F1: 0.2103
-Accuracy: 0.0129
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights: 100%|█████████████████████████████████████████████████████████████████| 398/398 [00:00<00:00, 12557.04it/s]
+CLIPModel LOAD REPORT from: openai/clip-vit-base-patch32
+Key                                  | Status     |  | 
+-------------------------------------+------------+--+-
+text_model.embeddings.position_ids   | UNEXPECTED |  | 
+vision_model.embeddings.position_ids | UNEXPECTED |  | 
 
-Chi tiết từng lớp:
-               precision    recall  f1-score   support
+Notes:
+- UNEXPECTED    :can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+The image processor of type `CLIPImageProcessor` is now loaded as a fast processor by default, even if the model checkpoint was saved with a slow processor. This is a breaking change and may produce slightly different outputs. To continue using the slow processor, instantiate this class with `use_fast=False`. 
+✅ Total unique genres identified: 26
+✅ Genres: Action, Adventure, Animation, Biography, Comedy, Crime, Documentary, Drama, Family, Fantasy, Film-Noir, History, Horror, Music, Musical, Mystery, News, Reality-TV, Romance, Sci-Fi, Short, Sport, Talk-Show, Thriller, War, Western
 
-      Action       0.49      0.46      0.47       218
-   Adventure       0.47      0.22      0.30       185
-   Animation       0.15      0.95      0.25        61
-   Biography       0.16      0.26      0.20        89
-      Comedy       0.83      0.35      0.49       540
-       Crime       0.50      0.12      0.19       224
- Documentary       0.20      0.65      0.31       105
-       Drama       0.71      0.01      0.03       833
-      Family       0.00      0.00      0.00        99
-     Fantasy       0.58      0.13      0.21       108
-   Film-Noir       0.23      0.71      0.34        24
-     History       0.25      0.03      0.05        72
-      Horror       0.77      0.22      0.34       151
-       Music       0.16      0.16      0.16        55
-     Musical       0.04      0.84      0.08        45
-     Mystery       0.29      0.13      0.18       121
-        News       0.00      0.00      0.00         4
+🚀 Evaluation Mode: IMAGE_ONLY
+100%|█████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:14<00:00, 33.51it/s] 
+
+🚀 Evaluation Mode: TEXT_ONLY
+100%|█████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:14<00:00, 33.83it/s] 
+
+🚀 Evaluation Mode: MULTIMODAL
+100%|█████████████████████████████████████████████████████████████████████████████████████| 500/500 [00:15<00:00, 33.16it/s] 
+
+===========================================================================
+MODE                 | Micro-F1   | Macro-F1   | Subset Acc   | Hamming Acc
+---------------------------------------------------------------------------
+image_only           | 0.2022     | 0.1761     | 0.0120      | 0.8519
+text_only            | 0.3062     | 0.2169     | 0.0120      | 0.8484
+multimodal           | 0.3219     | 0.2695     | 0.0120      | 0.8742
+===========================================================================
+
+Detailed Report for Multimodal Fusion:
+
+🚀 Evaluation Mode: MULTIMODAL
+100%|█████████████████████████████████████████████████████████████████████████████████████| 300/300 [00:08<00:00, 34.03it/s] 
+              precision    recall  f1-score   support
+
+      Action       0.89      0.37      0.52        43
+   Adventure       0.83      0.14      0.24        36
+   Animation       0.31      1.00      0.47        12
+   Biography       0.20      0.08      0.11        13
+      Comedy       0.90      0.31      0.46        87
+       Crime       0.46      0.69      0.55        48
+ Documentary       0.33      0.70      0.45        23
+       Drama       0.70      0.09      0.15       161
+      Family       0.00      0.00      0.00        23
+     Fantasy       0.40      0.43      0.41        28
+   Film-Noir       0.29      0.40      0.33         5
+     History       0.00      0.00      0.00        17
+      Horror       0.85      0.41      0.56        41
+       Music       0.08      1.00      0.16         5
+     Musical       0.07      0.58      0.12        12
+     Mystery       0.09      0.56      0.16        16
+        News       0.00      0.00      0.00         1
   Reality-TV       0.00      0.00      0.00         0
-     Romance       0.70      0.21      0.32       356
-      Sci-Fi       0.82      0.08      0.14       117
-       Short       0.07      0.19      0.11        31
-       Sport       0.21      0.56      0.31        39
+     Romance       0.62      0.25      0.36        63
+      Sci-Fi       0.57      0.38      0.46        21
+       Short       0.00      0.00      0.00         6
+       Sport       0.38      0.43      0.40         7
    Talk-Show       0.00      0.00      0.00         0
-    Thriller       0.57      0.07      0.12       286
-         War       0.30      0.34      0.32        79
-     Western       0.42      0.82      0.55        44
+    Thriller       0.61      0.42      0.50        66
+         War       0.29      0.17      0.21        12
+     Western       0.44      0.78      0.56         9
 
-   micro avg       0.23      0.22      0.22      3886
-   macro avg       0.34      0.29      0.21      3886
-weighted avg       0.56      0.22      0.23      3886
- samples avg       0.25      0.23      0.22      3886
+   micro avg       0.34      0.32      0.33       755
+   macro avg       0.36      0.35      0.28       755
+weighted avg       0.59      0.32      0.34       755
+ samples avg       0.35      0.32      0.30       755

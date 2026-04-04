@@ -35,46 +35,46 @@ df[['plot_clean', 'genres_clean']] = df['messages'].apply(lambda x: pd.Series(pa
 df = df.dropna(subset=['plot_clean', 'genres_clean'])
 
 # --- 3. ALL GENRES DISTRIBUTION ---
-all_genres = [g for sublist in df['genres_clean'] for g in sublist]
-genre_counts = Counter(all_genres)
-genre_df = pd.DataFrame(genre_counts.items(), columns=['Genre', 'Count']).sort_values('Count', ascending=False)
+# all_genres = [g for sublist in df['genres_clean'] for g in sublist]
+# genre_counts = Counter(all_genres)
+# genre_df = pd.DataFrame(genre_counts.items(), columns=['Genre', 'Count']).sort_values('Count', ascending=False)
 
-plt.figure(figsize=(12, 10))
-sns.barplot(data=genre_df, x='Count', y='Genre', hue='Genre', palette='viridis', legend=False)
-plt.title('Figure 1: Full Genre Distribution (All 26+ Classes)')
-plt.xlabel('Number of Samples')
-plt.show()
+# plt.figure(figsize=(12, 10))
+# sns.barplot(data=genre_df, x='Count', y='Genre', hue='Genre', palette='viridis', legend=False)
+# plt.title('Figure 1: Full Genre Distribution (All 26+ Classes)')
+# plt.xlabel('Number of Samples')
+# plt.show()
 
-# --- 4. MULTI-LABEL ANALYSIS ---
-df['num_genres'] = df['genres_clean'].apply(len)
-plt.figure(figsize=(8, 5))
-sns.countplot(x='num_genres', data=df, palette='magma')
-plt.title('Figure 2: Number of Genres per Movie')
-plt.xlabel('Label Count')
-plt.ylabel('Frequency')
-plt.show()
+# # --- 4. MULTI-LABEL ANALYSIS ---
+# df['num_genres'] = df['genres_clean'].apply(len)
+# plt.figure(figsize=(8, 5))
+# sns.countplot(x='num_genres', data=df, palette='magma')
+# plt.title('Figure 2: Number of Genres per Movie')
+# plt.xlabel('Label Count')
+# plt.ylabel('Frequency')
+# plt.show()
 
-# --- 5. CO-OCCURRENCE HEATMAP (Degree of Difficulty) ---
-mlb = MultiLabelBinarizer()
-genre_bin = mlb.fit_transform(df['genres_clean'])
-genre_bin_df = pd.DataFrame(genre_bin, columns=mlb.classes_)
+# # --- 5. CO-OCCURRENCE HEATMAP (Degree of Difficulty) ---
+# mlb = MultiLabelBinarizer()
+# genre_bin = mlb.fit_transform(df['genres_clean'])
+# genre_bin_df = pd.DataFrame(genre_bin, columns=mlb.classes_)
 
-plt.figure(figsize=(14, 10))
-sns.heatmap(genre_bin_df.corr(), annot=False, cmap='coolwarm', center=0)
-plt.title('Figure 3: Genre Correlation Matrix (Co-occurrence)')
-plt.show()
+# plt.figure(figsize=(14, 10))
+# sns.heatmap(genre_bin_df.corr(), annot=False, cmap='coolwarm', center=0)
+# plt.title('Figure 3: Genre Correlation Matrix (Co-occurrence)')
+# plt.show()
 
-# --- 6. TEXT LENGTH ANALYSIS ---
-df['plot_word_count'] = df['plot_clean'].apply(lambda x: len(x.split()))
-plt.figure(figsize=(10, 5))
-sns.histplot(df['plot_word_count'], bins=50, kde=True, color='teal')
-plt.title('Figure 4: Plot Word Count Distribution')
-plt.xlabel('Number of Words')
-plt.show()
+# # --- 6. TEXT LENGTH ANALYSIS ---
+# df['plot_word_count'] = df['plot_clean'].apply(lambda x: len(x.split()))
+# plt.figure(figsize=(10, 5))
+# sns.histplot(df['plot_word_count'], bins=50, kde=True, color='teal')
+# plt.title('Figure 4: Plot Word Count Distribution')
+# plt.xlabel('Number of Words')
+# plt.show()
 
-print(f"\n✅ Total Rows: {len(df)}")
-print(f"✅ Unique Genres: {len(mlb.classes_)}")
-print(f"✅ Avg Genres per Movie: {df['num_genres'].mean():.2f}")
+# print(f"\n✅ Total Rows: {len(df)}")
+# print(f"✅ Unique Genres: {len(mlb.classes_)}")
+# print(f"✅ Avg Genres per Movie: {df['num_genres'].mean():.2f}")
 
 # --- 7. ADVANCED METADATA & QUALITY EXTRACTION ---
 print("🖼️ Extracting metadata from 'data/images/movie_xxxxx.jpg'...")
@@ -151,7 +151,7 @@ ax = fig.add_subplot(111, projection='3d')
 # We use the average R and G values, and calculate a dummy B for visualization
 scatter = ax.scatter(df['r_avg'], df['g_avg'], df['width']/df['width'].max()*255, 
                      c=df['r_avg'], cmap='viridis', alpha=0.6)
-ax.set_title('Figure 8: RGB Color Space Distribution (3D)')
+ax.set_title('RGB Color Space Distribution (3D)')
 ax.set_xlabel('Red')
 ax.set_ylabel('Green')
 ax.set_zlabel('Blue (Proxy)')
@@ -164,7 +164,7 @@ plt.figure(figsize=(10, 6))
 q_df = df[df['sharpness'] < df['sharpness'].quantile(0.95)] 
 
 sns.scatterplot(data=q_df, x='sharpness', y='contrast', alpha=0.4, color='tomato')
-plt.title('Figure 9: Image Quality Metrics')
+plt.title('Image Quality Metrics')
 plt.xlabel('Sharpness (Laplacian Variance)')
 plt.ylabel('Contrast (Std Deviation)')
 plt.grid(True, alpha=0.3)
